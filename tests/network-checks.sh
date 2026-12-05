@@ -15,7 +15,7 @@ shutil.copytree(top / 'root/usr/libexec/e5-infoscreen', temp / 'helpers')
 shutil.copytree(top / 'tests', temp / 'tests')
 source = (top / 'root/usr/share/e5-infoscreen/api.uc').read_text()
 source = source[source.index('function wifi_config()'):source.index('\nfunction clients()')]
-wrapper = 'return function(ctx) {\nconst cursor=ctx.cursor, ubus_call=ctx.ubus_call, state_get=ctx.state_get, state_put=ctx.state_put, stat=ctx.stat;\n'
+wrapper = 'return function(ctx) {\nconst cursor=ctx.cursor, ubus_call=ctx.ubus_call, state_get=ctx.state_get, state_put=ctx.state_put, stat=ctx.stat;\nconst hotspot={config:c=>({radio:"radio0",enabled:c.get("wireless","default_radio0","disabled")!="1",qr_revision:1})};\n'
 (temp / 'wifi-under-test.uc').write_text(wrapper + source + '\nreturn wifi_status;\n};\n')
 (temp / 'bin').mkdir()
 for name, text in {
